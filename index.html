@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Denti Art Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap">
+<style>
+/* VOICE: calm, clinical, simple — a UK design partner for labs and dentists.
+   IDEA: a digital case ticket: choose a service, send the scan, get the design back.
+   PICTURE: a CAD viewport with a floating crown, plus an illustrated scene per service.
+   COLOUR and TYPE: brand palette — Deep Ink, Porcelain, Scan Cyan, Titanium, Mist; DM Sans.
+   LAYOUT: header, hero, services, three steps, short form, short FAQ, footer. */
+:root{color-scheme:light dark;
+--cyan:#14B8D4;
+--bg:light-dark(#FFFFFF,#0E1628);--alt:light-dark(#F7F5F1,#15203A);--card:light-dark(#FFFFFF,#1A2642);
+--tx:light-dark(#15203A,#F3F4F6);--mute:light-dark(#4F5869,#A9B1BF);--line:light-dark(#E4E9EE,#26324F);
+--cyanText:light-dark(#0B7F93,#3CCDE6);--scene:light-dark(#EEF3F6,#111B31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "DM Sans",system-ui,-apple-system,Segoe UI,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,100px) 0}
+.alt{background:var(--alt)}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(36px,5.2vw,56px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:19px;letter-spacing:-.01em;line-height:1.25}
+p{margin:0}
+.lede{font-size:18px;color:var(--mute);max-width:46ch}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--cyanText);margin-bottom:12px}
+.center{text-align:center}.center .lede{margin:14px auto 0}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{display:inline-flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo .top{display:flex;align-items:center;gap:5px;font-weight:800;font-size:19px;letter-spacing:.02em}
+.logo .art{background:var(--cyan);color:#15203A;padding:2px 5px 1px;font-weight:600}
+.logo .sub{font-size:9.5px;font-weight:500;letter-spacing:.62em;margin-top:5px;color:var(--mute)}
+nav{display:flex;align-items:center;gap:24px;font-size:15px}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--tx)}
+@media(max-width:760px){nav .nl{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid transparent;font:600 15px/1 "DM Sans",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .2s,box-shadow .2s,filter .2s}
+.btn.pri{background:var(--cyan);color:#15203A}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(20,184,212,.7)}
+.btn.sec{border-color:var(--line);background:var(--card);color:var(--tx)}
+.btn.sec:hover{transform:translateY(-2px)}
+.btn svg{transition:transform .2s}.btn:hover svg{transform:translateX(3px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+
+/* hero */
+.hero{background:#15203A;color:#F7F5F1;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;padding-top:clamp(44px,6vw,84px);padding-bottom:clamp(44px,6vw,84px)}
+.hero .lede{color:#C5CBD6}.hero .kick{color:#3CCDE6}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .btn.sec{background:transparent;color:#F7F5F1;border-color:#33405F}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:#1C2846;border:1px solid #2A3756;font-size:14px;color:#DDE2EA}
+.view{position:relative;border-radius:20px;overflow:hidden;background:#0E1628;border:1px solid #2A3756;aspect-ratio:5/4;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.view>svg{position:absolute;inset:0;width:100%;height:100%}
+.vtag{position:absolute;left:16px;top:14px;font-size:12.5px;color:#8A93A3;display:flex;gap:8px;align-items:center;z-index:1}
+.vtag b{width:8px;height:8px;border-radius:50%;background:#14B8D4;display:inline-block}
+.done-tag{position:absolute;right:16px;bottom:16px;z-index:1;display:flex;align-items:center;gap:8px;background:#15203A;border:1px solid #2A3756;border-radius:12px;padding:10px 14px;font-size:13.5px;color:#F7F5F1}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(21,32,58,.35);border-color:var(--cyan)}
+.svc .pic{aspect-ratio:4/3;background:var(--scene);position:relative}
+.svc .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.svc .body{padding:20px 22px 24px;display:grid;gap:8px}
+.svc p{color:var(--mute);font-size:15px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;position:relative}
+.steps::before{content:"";position:absolute;top:36px;left:16%;right:16%;height:2px;background:repeating-linear-gradient(90deg,var(--cyan) 0 8px,transparent 8px 16px);opacity:.5}
+.step{text-align:center;padding:0 10px;position:relative}
+.step .ic{width:72px;height:72px;border-radius:50%;margin:0 auto 18px;background:var(--card);border:2px solid var(--cyan);display:grid;place-items:center;position:relative}
+.step p{color:var(--mute);font-size:15px;margin-top:8px;max-width:30ch;margin-inline:auto}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr);gap:30px}.steps::before{display:none}}
+.formats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:40px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:500}
+
+/* form */
+.formwrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,56px);align-items:start}
+@media(max-width:880px){.formwrap{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:16px/1.4 "DM Sans",sans-serif;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:48px;width:100%;transition:border-color .2s}
+input:hover,select:hover,textarea:hover{border-color:var(--cyan)}
+textarea{min-height:100px;resize:vertical}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1 1 150px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:0 14px;min-height:50px;cursor:pointer;font-weight:500;background:var(--bg);transition:border-color .2s}
+.seg input{width:18px;height:18px;min-height:0;accent-color:#14B8D4;margin:0}
+.seg label:has(input:checked){border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset}
+.err{color:#C2412D;font-size:13.5px;font-weight:500}
+.ok{display:none;border:1px solid var(--cyan);border-radius:18px;padding:26px;background:var(--card);text-align:center}
+.ok.on{display:grid;gap:14px;justify-items:center}
+.ok pre{margin:0;width:100%;text-align:left;white-space:pre-wrap;font:14px/1.55 "DM Sans",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;max-height:220px;overflow:auto}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.contact{display:grid;gap:16px;margin-top:28px}
+.contact a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;font-size:15px;font-weight:600}
+.contact .ci{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;transition:transform .2s}
+.contact a:hover .ci{transform:scale(1.08)}
+.contact span{display:block;color:var(--mute);font-size:13.5px;font-weight:400}
+.ph{font-size:13px;color:var(--mute)}
+
+/* faq */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font-weight:600;font-size:17px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .pl{flex:none;width:28px;height:28px;border-radius:50%;background:var(--alt);display:grid;place-items:center;transition:transform .3s}
+details[open] summary .pl{transform:rotate(45deg)}
+details p{color:var(--mute);padding:0 0 20px;max-width:64ch}
+
+footer{background:#15203A;color:#C5CBD6;padding:44px 0 30px;font-size:14px}
+footer .logo .top{color:#F7F5F1}footer .logo .sub{color:#8A93A3}
+.fgrid{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.fgrid nav{flex-wrap:wrap;gap:12px 22px}.fgrid nav a{color:#C5CBD6}
+.legal{margin-top:28px;padding-top:18px;border-top:1px solid #2A3756;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:#8A93A3;font-size:13px}
+
+/* motion */
+@media(prefers-reduced-motion:no-preference){
+ .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+ .rv.in{opacity:1;transform:none}
+ .grid .rv:nth-child(2),.steps .rv:nth-child(2){transition-delay:.1s}
+ .grid .rv:nth-child(3),.steps .rv:nth-child(3){transition-delay:.2s}
+ .grid .rv:nth-child(4){transition-delay:.3s}
+ .float{animation:float 5s ease-in-out infinite}
+ @keyframes float{50%{transform:translateY(-10px)}}
+ .scanline{animation:scan 4.5s ease-in-out infinite alternate}
+ @keyframes scan{from{transform:translateY(0)}to{transform:translateY(260px)}}
+ .pulse{animation:pulse 2s ease-out infinite;transform-origin:center;transform-box:fill-box}
+ @keyframes pulse{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.4)}}
+ .draw{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s .4s ease forwards}
+ @keyframes draw{to{stroke-dashoffset:0}}
+ .done-tag{animation:pop .6s 2.6s both}
+ @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:none}}
+ .step .ic::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--cyan);opacity:0;animation:ring 3s ease-out infinite}
+ .steps .step:nth-child(2) .ic::after{animation-delay:1s}.steps .step:nth-child(3) .ic::after{animation-delay:2s}
+ @keyframes ring{0%{opacity:.6;transform:scale(.9)}70%,100%{opacity:0;transform:scale(1.25)}}
+ .svc:hover .pic svg .move{transform:translateY(-6px)}
+ .pic svg .move{transition:transform .4s ease}
+ .blink{animation:blink 1.6s ease-in-out infinite}
+ @keyframes blink{50%{opacity:.25}}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Denti Art Design, home">
+      <span class="top"><span>DENTI</span><span class="art">ART</span></span>
+      <span class="sub">DESIGN</span>
+    </a>
+    <nav aria-label="Main">
+      <a class="nl" href="#services">Services</a>
+      <a class="nl" href="#how">How it works</a>
+      <a class="nl" href="#faq">FAQ</a>
+      <a class="btn pri" href="#order">Send a case</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kick">Remote dental CAD design · UK</p>
+      <h1>Send your scan. Get your design back.</h1>
+      <p class="lede" style="margin-top:18px">Precise digital design for dental labs and clinics, from single crowns to full-arch and surgical guides.</p>
+      <div class="cta">
+        <a class="btn pri" href="#order">Send a case <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn sec" href="#services">Our services</a>
+      </div>
+      <div class="badges">
+        <span class="badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14B8D4" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>UK hours</span>
+        <span class="badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14B8D4" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg>Secure files</span>
+        <span class="badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14B8D4" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Open STL files</span>
+      </div>
+    </div>
+
+    <div class="view rv" role="img" aria-label="A crown being designed on a scan, with its margin line drawn in cyan">
+      <span class="vtag"><b class="blink"></b> Designing · Crown 36</span>
+      <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#1E2A47"/></pattern>
+          <linearGradient id="crown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#E4E9EE"/><stop offset="1" stop-color="#A9B4C4"/></linearGradient>
+          <linearGradient id="gum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98A93"/><stop offset="1" stop-color="#7E4752"/></linearGradient>
+          <linearGradient id="nb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C879B"/><stop offset="1" stop-color="#3B4762"/></linearGradient>
+          <linearGradient id="sl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14B8D4" stop-opacity="0"/><stop offset="1" stop-color="#14B8D4" stop-opacity=".22"/></linearGradient>
+          <radialGradient id="glow" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#14B8D4" stop-opacity=".2"/><stop offset="1" stop-color="#14B8D4" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="500" height="400" fill="#0E1628"/><rect width="500" height="400" fill="url(#g)"/><rect width="500" height="400" fill="url(#glow)"/>
+        <path d="M-10 300 C 80 268, 170 262, 250 262 C 330 262, 420 268, 510 300 L510 410 L-10 410Z" fill="url(#gum)" opacity=".9"/>
+        <path d="M42 286 C 36 230, 46 172, 72 160 C 92 152, 104 168, 116 160 C 140 150, 150 196, 146 286Z" fill="url(#nb)"/>
+        <path d="M354 286 C 350 196, 360 150, 384 160 C 396 168, 408 152, 428 160 C 454 172, 464 230, 458 286Z" fill="url(#nb)"/>
+        <ellipse cx="250" cy="300" rx="90" ry="10" fill="#000" opacity=".35"/>
+        <g class="float">
+          <path d="M168 270 C 158 208, 164 138, 196 120 C 214 110, 226 128, 240 118 C 252 110, 262 124, 276 116 C 300 104, 330 126, 334 164 C 338 202, 336 238, 332 270 C 300 282, 200 282, 168 270Z" fill="url(#crown)"/>
+          <path d="M196 120 C 214 110, 226 128, 240 118 C 252 110, 262 124, 276 116 C 300 104, 330 126, 334 164" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M206 148 C 226 164, 250 158, 262 144 M262 144 C 276 160, 300 164, 316 152" fill="none" stroke="#8A93A3" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+        </g>
+        <path class="draw" d="M150 288 C 200 304, 300 304, 350 288" fill="none" stroke="#14B8D4" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="152" cy="200" r="5" fill="#14B8D4"/><circle class="pulse" cx="152" cy="200" r="5" fill="#14B8D4"/>
+        <circle cx="346" cy="198" r="5" fill="#14B8D4"/><circle class="pulse" cx="346" cy="198" r="5" fill="#14B8D4"/>
+        <g class="scanline"><rect x="0" y="40" width="500" height="60" fill="url(#sl)"/><rect x="0" y="99" width="500" height="1.5" fill="#14B8D4" opacity=".7"/></g>
+      </svg>
+      <span class="done-tag"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8D4" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Design ready · STL</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="center rv">
+      <p class="kick">What we design</p>
+      <h2>Four services. One design partner.</h2>
+      <p class="lede">You send the scan, we send back a file ready to mill or print.</p>
+    </div>
+    <div class="grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="wrap">
+    <div class="center rv">
+      <p class="kick">How it works</p>
+      <h2>Three simple steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14B8D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><h3>Send your case</h3><p>Fill in the short form and share your scan files.</p></div>
+      <div class="step rv"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14B8D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><circle cx="11" cy="11" r="2"/></svg></div><h3>We design</h3><p>Every design is checked for fit, contacts and bite.</p></div>
+      <div class="step rv"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14B8D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><h3>You receive the file</h3><p>Download it and send it straight to your mill or printer.</p></div>
+    </div>
+    <div class="formats rv" aria-label="Accepted files">
+      <span class="chip">STL</span><span class="chip">PLY</span><span class="chip">OBJ</span><span class="chip">DICOM</span><span class="chip">3Shape</span><span class="chip">Medit</span><span class="chip">iTero</span><span class="chip">DS Core</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="order">
+  <div class="wrap formwrap">
+    <div class="rv">
+      <p class="kick">Get in touch</p>
+      <h2>Send a case or ask a question</h2>
+      <p class="lede" style="margin-top:14px">We reply with confirmation and a secure link for your files.</p>
+      <div class="contact">
+        <a href="mailto:cases@dentiartdesign.co.uk"><span class="ci"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14B8D4" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span style="color:var(--tx);font-size:15px;font-weight:600">cases@dentiartdesign.co.uk<span>Email</span></span></a>
+        <a href="https://wa.me/440000000000"><span class="ci"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14B8D4" stroke-width="2"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.1A8 8 0 1 1 20 12z"/></svg></span><span style="color:var(--tx);font-size:15px;font-weight:600">+44 0000 000000<span>WhatsApp</span></span></a>
+        <a href="https://www.instagram.com/"><span class="ci"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14B8D4" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span><span style="color:var(--tx);font-size:15px;font-weight:600">@dentiartdesign<span>Instagram</span></span></a>
+      </div>
+      <p class="ph" style="margin-top:16px">Contact details are placeholders until confirmed.</p>
+    </div>
+
+    <div class="rv">
+      <form id="orderForm" novalidate>
+        <div class="seg" role="radiogroup" aria-label="You are">
+          <label><input type="radio" name="who" value="Dental laboratory" checked> I'm a lab</label>
+          <label><input type="radio" name="who" value="Dentist or clinic"> I'm a dentist</label>
+        </div>
+        <div class="row">
+          <label for="f-name">Name<input id="f-name" name="name" autocomplete="name"></label>
+          <label for="f-org">Lab or practice<input id="f-org" name="org" autocomplete="organization"></label>
+        </div>
+        <div class="row">
+          <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email"></label>
+          <label for="f-svc">Service<select id="f-svc" name="service"></select></label>
+        </div>
+        <label for="f-msg">Message<textarea id="f-msg" name="message" placeholder="Tell us about the case or ask a question. Please don't include patient names."></textarea></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn pri" type="submit">Prepare my request <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+
+      <div class="ok" id="ok" aria-live="polite">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#14B8D4" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+        <h3>Your request is ready</h3>
+        <p style="color:var(--mute)">Choose how to send it. It has not been sent yet.</p>
+        <pre id="summary"></pre>
+        <div class="acts">
+          <a class="btn pri" id="sendMail" href="#">Send by email</a>
+          <a class="btn sec" id="sendWa" href="#">Send on WhatsApp</a>
+          <button class="btn sec" type="button" id="editBtn">Edit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="wrap" style="max-width:820px">
+    <div class="center rv" style="margin-bottom:24px"><p class="kick">FAQ</p><h2>Quick answers</h2></div>
+    <div id="faqList" class="rv"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <a class="logo" href="#top" aria-label="Back to top"><span class="top"><span>DENTI</span><span class="art">ART</span></span><span class="sub">DESIGN</span></a>
+      <nav aria-label="Footer"><a href="#services">Services</a><a href="#how">How it works</a><a href="#order">Contact</a><a href="#faq">FAQ</a></nav>
+    </div>
+    <div class="legal"><span>© <span id="yr">2026</span> Denti Art Design · United Kingdom</span><span>GDC registration and privacy policy to be added</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const EMAIL='cases@dentiartdesign.co.uk', WA='440000000000';
+const C='#14B8D4', INK='#15203A';
+const pics={
+crown:`<svg viewBox="0 0 240 180" aria-hidden="true">
+ <defs><linearGradient id="c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#B9C3D1"/></linearGradient></defs>
+ <rect x="0" y="130" width="240" height="50" fill="#D9A3AB" opacity=".55"/>
+ <ellipse cx="120" cy="140" rx="46" ry="6" fill="${INK}" opacity=".15"/>
+ <g class="move"><path d="M82 134 C76 98 80 58 98 48 C108 42 114 54 122 48 C130 42 136 50 144 46 C158 40 168 60 164 82 C162 104 162 120 158 134 C140 142 100 142 82 134Z" fill="url(#c1)" stroke="#A9B4C4"/>
+ <path d="M98 48 C108 42 114 54 122 48 C130 42 136 50 144 46" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+ <path d="M76 138 C100 148 140 148 164 138" fill="none" stroke="${C}" stroke-width="3" stroke-linecap="round"/>
+ <g fill="${C}"><circle cx="40" cy="40" r="3"/><circle cx="200" cy="54" r="3"/><circle cx="190" cy="110" r="2"/></g></svg>`,
+arch:`<svg viewBox="0 0 240 180" aria-hidden="true">
+ <path d="M30 150 C30 70 70 36 120 36 C170 36 210 70 210 150" fill="none" stroke="#D9A3AB" stroke-width="26" stroke-linecap="round" opacity=".6"/>
+ <g class="move"><path d="M30 150 C30 70 70 36 120 36 C170 36 210 70 210 150" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-dasharray="14 4"/>
+ <path d="M30 150 C30 70 70 36 120 36 C170 36 210 70 210 150" fill="none" stroke="#A9B4C4" stroke-width="16" stroke-linecap="round" stroke-dasharray="14 4" opacity=".25"/></g>
+ <g stroke="${C}" stroke-width="5" stroke-linecap="round"><path d="M50 112v26"/><path d="M84 64v26"/><path d="M156 64v26"/><path d="M190 112v26"/></g>
+ <path d="M50 112 C60 80 80 62 120 60 C160 62 180 80 190 112" fill="none" stroke="${INK}" stroke-width="4" opacity=".55"/></svg>`,
+guide:`<svg viewBox="0 0 240 180" aria-hidden="true">
+ <rect x="0" y="120" width="240" height="60" fill="#D9A3AB" opacity=".55"/>
+ <g class="move"><rect x="40" y="62" width="160" height="50" rx="16" fill="#fff" stroke="#A9B4C4"/>
+ <rect x="40" y="62" width="160" height="18" rx="9" fill="${C}" opacity=".18"/>
+ <g fill="${INK}"><circle cx="92" cy="88" r="9"/><circle cx="148" cy="88" r="9"/></g>
+ <g fill="#fff"><circle cx="92" cy="88" r="4"/><circle cx="148" cy="88" r="4"/></g></g>
+ <g stroke="${C}" stroke-width="5" stroke-linecap="round"><path d="M92 112v40"/><path d="M148 112v40"/></g>
+ <g stroke="${INK}" stroke-width="2" stroke-dasharray="3 4" opacity=".5"><path d="M92 30v30"/><path d="M148 30v30"/></g></svg>`,
+wax:`<svg viewBox="0 0 240 180" aria-hidden="true">
+ <rect x="0" y="118" width="240" height="62" fill="#D9A3AB" opacity=".55"/>
+ <g class="move">${[0,1,2,3,4].map(i=>{const x=36+i*36;const h=i==2?62:i%2?54:48;return `<rect x="${x}" y="${120-h}" width="32" height="${h+6}" rx="12" fill="#fff" stroke="#A9B4C4"/>`}).join('')}</g>
+ <path d="M30 70 C70 56 90 56 120 56 C150 56 170 56 210 70" fill="none" stroke="${C}" stroke-width="3" stroke-dasharray="6 6"/>
+ <g transform="translate(176 22)"><rect width="44" height="30" rx="6" fill="${INK}"/><path d="M8 22l8-9 7 6 6-5 8 8" fill="none" stroke="${C}" stroke-width="2"/></g></svg>`
+};
+const services=[
+ {k:'crown',t:'Crowns and restorations',d:'Crowns, veneers, inlays, abutments and implant crowns.'},
+ {k:'arch',t:'Full-arch and bars',d:'All-on-X, Toronto and thimble bars, from plan to final.'},
+ {k:'guide',t:'Surgical guides',d:'Tooth-supported, edentulous and fully stackable guides.'},
+ {k:'wax',t:'Wax-up and smile design',d:'Digital wax-ups, smile design, splints and models.'}
+];
+document.getElementById('svcGrid').innerHTML=services.map(s=>`
+ <article class="svc rv"><div class="pic">${pics[s.k]}</div><div class="body"><h3>${s.t}</h3><p>${s.d}</p></div></article>`).join('');
+document.getElementById('f-svc').innerHTML=services.map(s=>`<option>${s.t}</option>`).join('')+'<option>Something else</option>';
+
+const plus='<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7F93" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>';
+const faqs=[
+ ['Do you make the restorations?','No. We design only. You receive the digital file and mill or print it yourself.'],
+ ['Which files do you accept?','Open STL, PLY or OBJ files from any scanner. For surgical guides, please add the CBCT as DICOM.'],
+ ['Can I try one case first?','Yes. Send one case through the form and judge the result before sending more.'],
+ ['What if I need a change?','Just tell us. We adjust the design and send the updated file.']
+];
+document.getElementById('faqList').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}${plus}</summary><p>${a}</p></details>`).join('');
+
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+
+const form=document.getElementById('orderForm'), ok=document.getElementById('ok'), err=document.getElementById('err');
+const KEY='dad-order-draft';
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');for(const[k,v]of Object.entries(d)){const el=form.elements[k];if(!el)continue;if(el instanceof RadioNodeList){for(const r of el)r.checked=r.value===v}else el.value=v}}catch(e){}
+form.addEventListener('input',()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(new FormData(form))))}catch(e){}});
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const d=Object.fromEntries(new FormData(form)), miss=[];
+ if(!d.name.trim())miss.push('your name');
+ if(!/^\S+@\S+\.\S+$/.test(d.email.trim()))miss.push('a valid email');
+ if(miss.length){err.textContent='Please add '+miss.join(' and ')+'.';return}
+ err.textContent='';
+ const lines=[`From: ${d.name} (${d.who})`];
+ if(d.org)lines.push(`Lab or practice: ${d.org}`);
+ lines.push(`Email: ${d.email}`,`Service: ${d.service}`);
+ if(d.message)lines.push('',d.message);
+ const text=lines.join('\n');
+ document.getElementById('summary').textContent=text;
+ document.getElementById('sendMail').href=`mailto:${EMAIL}?subject=${encodeURIComponent('New request · '+(d.org||d.name))}&body=${encodeURIComponent(text)}`;
+ document.getElementById('sendWa').href=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+ form.style.display='none';ok.classList.add('on');
+});
+document.getElementById('editBtn').addEventListener('click',()=>{ok.classList.remove('on');form.style.display=''});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
